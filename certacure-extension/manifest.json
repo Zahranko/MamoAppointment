@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CertaCure Auto Search",
+  "version": "1.0",
+  "description": "Auto-fills and searches a phone number on the CertaCure patient registration page.",
+  "content_scripts": [
+    {
+      "matches": ["*://192.168.1.30/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

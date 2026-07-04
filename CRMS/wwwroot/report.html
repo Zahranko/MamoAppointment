@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Amal Hospital | Report</title>
+  <link rel="icon" type="image/webp" href="amal-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/rtl.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__left">
+      <button id="menu-toggle" class="btn-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <img src="amal-logo.webp" alt="Al Amal Hospital" class="topbar__logo" />
+    </div>
+    <div class="topbar__user">
+      <div class="topbar__user-info">
+        <span id="welcome-name">—</span>
+        <span id="welcome-role" class="badge">—</span>
+      </div>
+      <button id="logout-btn" class="btn-logout">Log out</button>
+    </div>
+  </header>
+
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <nav id="drawer" class="drawer" aria-label="Main navigation">
+    <div class="drawer__header">
+      <img src="amal-logo.webp" alt="Al Amal Hospital" class="drawer__logo" />
+      <button type="button" class="modal-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <ul id="drawer-nav-list" class="drawer__nav"></ul>
+  </nav>
+
+  <main class="dashboard">
+    <section class="users-panel" style="max-width:520px;">
+      <div class="users-panel__header">
+        <h1 data-i18n="report.title">Export Report</h1>
+      </div>
+
+      <div class="report-form">
+        <div class="report-row">
+          <div class="field">
+            <label for="report-from" data-i18n="report.from">From</label>
+            <div class="field__control">
+              <input type="date" id="report-from" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="report-to" data-i18n="report.to">To</label>
+            <div class="field__control">
+              <input type="date" id="report-to" />
+            </div>
+          </div>
+        </div>
+
+        <div id="report-feedback" class="form-error" role="alert" hidden></div>
+        <div id="report-count" class="report-count" hidden></div>
+
+        <button type="button" id="report-export-btn" class="btn-primary" data-i18n="report.export">Export to Excel</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

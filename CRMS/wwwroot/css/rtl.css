@@ -1,0 +1,44 @@
+/* Overrides for [dir="rtl"] (Arabic, the default language). Most spacing in
+   styles.css/nav.css/dashboard.css is plain left/right rather than logical
+   properties, so this file flips the handful of spots that visibly break
+   when the page mirrors. Keep this file additive — fix the source rule to
+   use margin-inline-*/border-inline-* instead when touching it again. */
+
+[dir='rtl'] .drawer {
+  left: auto;
+  right: 0;
+  transform: translateX(100%);
+}
+
+[dir='rtl'] .drawer--open {
+  transform: translateX(0);
+}
+
+[dir='rtl'] .drawer__nav a {
+  border-left: none;
+  border-right: 3px solid transparent;
+}
+
+[dir='rtl'] .drawer__nav a.active {
+  border-left-color: transparent;
+  border-right-color: var(--blue-500);
+}
+
+[dir='rtl'] .field__icon {
+  margin-left: 0;
+  margin-right: 14px;
+}
+
+[dir='rtl'] .notif__panel {
+  right: auto;
+  left: 0;
+}
+
+[dir='rtl'] .notif__badge {
+  right: auto;
+  left: -6px;
+}
+
+[dir='rtl'] .modal-actions {
+  flex-direction: row-reverse;
+}

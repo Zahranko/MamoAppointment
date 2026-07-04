@@ -1,0 +1,381 @@
+.calendar-header {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.calendar-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calendar-heading__date {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+/* ---------- Nav controls ---------- */
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calendar-nav__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #5f6368;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.calendar-nav__btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.calendar-nav__btn:hover {
+  background: #f1f3f4;
+  color: var(--navy-900);
+}
+
+.calendar-nav__btn:active {
+  background: #e8eaed;
+}
+
+[dir='rtl'] .calendar-nav__btn--prev svg,
+[dir='rtl'] .calendar-nav__btn--next svg {
+  transform: scaleX(-1);
+}
+
+.calendar-date-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  background: var(--card-bg);
+  color: var(--navy-700);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.calendar-date-control:hover,
+.calendar-date-control:focus-within {
+  border-color: #aeb4ba;
+}
+
+.calendar-date-control svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #5f6368;
+}
+
+.calendar-date-control input[type='date'] {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.calendar-date-control input[type='date']:focus {
+  outline: none;
+}
+
+.calendar-nav__today {
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-700);
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.calendar-nav__today:hover {
+  background: #f1f3f4;
+  border-color: #aeb4ba;
+}
+
+.calendar-nav__today:active {
+  background: #e8eaed;
+}
+
+/* ---------- Day grid: two boxed hour-columns side by side ----------
+   The day is split into two halves (e.g. 08:00–14:00 / 14:00–20:00)
+   shown as two bordered panels. Inside each panel every hour is a real
+   boxed cell (border on all sides, via shared lines — not a doubled
+   border per cell). Booked appointments are absolutely positioned
+   cards laid on top of that box grid, sized to their real duration. */
+
+.calendar-grid {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 14px;
+  border: 1px solid #e1e4e8;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+  overflow: hidden;
+}
+
+.calendar-col {
+  flex: 1 1 0;
+  min-width: 0;
+  border-inline-end: 1px solid #e1e4e8;
+}
+
+.calendar-col:last-child {
+  border-inline-end: none;
+}
+
+.calendar-col__header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--navy-700);
+  background: #f8f9fb;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.calendar-col__body {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.calendar-hour-box {
+  display: flex;
+  height: var(--row-h, 46px);
+  box-sizing: border-box;
+  border-bottom: 1px solid #eef0f2;
+}
+
+/* First half of an hour — its bottom border is the mid-hour (:30) line. */
+.calendar-hour-box--half {
+  border-bottom-style: dashed;
+}
+
+.calendar-hour-box__label {
+  flex: 0 0 50px;
+  padding: 6px 0 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #70757a;
+  border-inline-end: 1px solid #eef0f2;
+}
+
+/* The closing boundary (e.g. "17:00") sits on the last box's own bottom
+   border, so it just needs the label — not another line. */
+.calendar-col__close-label {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 50px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #70757a;
+  background: var(--card-bg);
+  pointer-events: none;
+}
+
+.calendar-zone--open {
+  position: absolute;
+  inset-inline-start: 56px;
+  inset-inline-end: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: transparent;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  z-index: 1;
+}
+
+.calendar-zone--open__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.calendar-zone--open:hover {
+  background: #e8f0fe;
+  color: var(--navy-700);
+}
+
+.calendar-slot--booked {
+  position: absolute;
+  inset-inline-start: 56px;
+  inset-inline-end: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--slot-bg, var(--blue-500));
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  transition: filter 0.12s ease, box-shadow 0.12s ease;
+  z-index: 2;
+}
+
+.calendar-slot--booked:hover {
+  filter: brightness(0.94);
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.5);
+}
+
+.calendar-slot--compact {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.calendar-slot__name {
+  font-weight: 600;
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Marks a case that was created with a description; hover shows it. */
+.calendar-slot__star {
+  color: #ffd54d;
+  margin-inline-end: 3px;
+}
+
+.calendar-slot__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.85);
+  min-width: 0;
+}
+
+.calendar-slot__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-slot__meta-item svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: 0.85;
+}
+
+.calendar-slot--booked[data-status='Pending'] { --slot-bg: #51657a; }
+.calendar-slot--booked[data-status='Success'] { --slot-bg: #1c8a51; }
+.calendar-slot--booked[data-status='Failed'] { --slot-bg: var(--error); }
+
+/* ---------- Current-time indicator ---------- */
+
+.calendar-now-line {
+  position: absolute;
+  inset-inline-start: 51px;
+  inset-inline-end: 0;
+  height: 0;
+  border-top: 2px solid #e23a4e;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.calendar-now-line::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e23a4e;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.field-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .calendar-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-col {
+    border-inline-end: none;
+    border-bottom: 1px solid #e1e4e8;
+  }
+
+  .calendar-col:last-child {
+    border-bottom: none;
+  }
+
+  .calendar-hour-box__label {
+    flex-basis: 42px;
+    font-size: 10px;
+  }
+
+  .calendar-zone--open,
+  .calendar-slot--booked,
+  .calendar-now-line {
+    inset-inline-start: 48px;
+  }
+
+  .calendar-slot__meta-item--department {
+    display: none;
+  }
+}

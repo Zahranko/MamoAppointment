@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Amal Hospital | Dashboard</title>
+  <link rel="icon" type="image/webp" href="amal-logo.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/rtl.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__left">
+      <button id="menu-toggle" class="btn-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <img src="amal-logo.webp" alt="Al Amal Hospital" class="topbar__logo" />
+    </div>
+    <div class="topbar__user">
+      <div class="topbar__user-info">
+        <span id="welcome-name">—</span>
+        <span id="welcome-role" class="badge">—</span>
+      </div>
+      <button id="logout-btn" class="btn-logout">Log out</button>
+    </div>
+  </header>
+
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <nav id="drawer" class="drawer" aria-label="Main navigation">
+    <div class="drawer__header">
+      <img src="amal-logo.webp" alt="Al Amal Hospital" class="drawer__logo" />
+      <button type="button" class="modal-close" id="drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <ul id="drawer-nav-list" class="drawer__nav"></ul>
+  </nav>
+
+  <main class="dashboard">
+    <section class="users-panel">
+      <div class="users-panel__header">
+        <div>
+          <h1 data-i18n="dashboard.casesTitle">Cases</h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <a href="calendar.html" class="btn-print" data-i18n="dashboard.newPatient">New Patient</a>
+        <div class="field__control field__control--select dashboard-status-filter-wrap">
+          <select id="dashboard-status-filter">
+            <option value="all">All</option>
+            <option value="today">Today</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="today-appointment" selected>Today's Appointments</option>
+          </select>
+        </div>
+        </div>
+      </div>
+
+      <div class="lists-tabs" id="dashboard-cases-tabs" role="tablist">
+        <button type="button" class="seg seg--active" data-filter="mine" data-i18n="dashboard.filter.mine">Mine</button>
+        <button type="button" class="seg" data-filter="forwarded-to-me" data-i18n="dashboard.filter.forwardedToMe">Forwarded to Me</button>
+      </div>
+
+      <div id="dashboard-cases-error" class="form-error" role="alert" hidden></div>
+
+      <div class="users-table-wrap">
+        <table class="users-table" id="dashboard-cases-table" hidden>
+          <thead>
+            <tr>
+              <th data-i18n="dashboard.col.name">Name</th>
+              <th data-i18n="dashboard.col.phone">Phone</th>
+              <th data-i18n="dashboard.col.procedure">Procedure</th>
+              <th data-i18n="dashboard.col.status">Status</th>
+              <th data-i18n="dashboard.col.appointment">Appointment</th>
+              <th data-i18n="dashboard.col.owner">Owner</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-cases-body"></tbody>
+        </table>
+        <div id="dashboard-cases-loading" class="users-empty" data-i18n="common.loading">Loading…</div>
+        <div id="dashboard-cases-empty" class="users-empty" data-i18n="dashboard.empty" hidden>No cases here yet.</div>
+      </div>
+    </section>
+
+    <section class="users-panel stats-panel">
+      <div class="users-panel__header">
+        <h2 data-i18n="stats.title">Statistics</h2>
+        <div class="stats-header-actions">
+          <button type="button" class="btn-print" id="stats-export-btn" data-i18n="stats.export">Export to Excel</button>
+          <button type="button" class="btn-print" id="stats-print-btn" data-i18n="stats.print">Print Monthly Report</button>
+        </div>
+      </div>
+      <div id="stats-loading" class="users-empty" data-i18n="common.loading">Loading…</div>
+      <div id="stats-error" class="form-error" role="alert" hidden></div>
+      <div id="stats-body" hidden>
+        <div class="stats-outcomes">
+          <div class="stats-outcome stats-outcome--success">
+            <span class="stats-outcome__count" id="stats-success-count">0</span>
+            <span class="stats-outcome__label" data-i18n="stats.success">Successful</span>
+          </div>
+          <div class="stats-outcome stats-outcome--failed">
+            <span class="stats-outcome__count" id="stats-failed-count">0</span>
+            <span class="stats-outcome__label" data-i18n="stats.failed">Failed</span>
+          </div>
+          <div class="stats-outcome stats-outcome--waiting-in">
+            <span class="stats-outcome__count" id="stats-waiting-in-count">0</span>
+            <span class="stats-outcome__label" data-i18n="stats.waitingIn">Waiting In</span>
+          </div>
+        </div>
+
+        <div class="stats-procedures">
+          <h3 class="stats-procedures__title" data-i18n="stats.procedures">Procedures breakdown</h3>
+          <div id="stats-procedure-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

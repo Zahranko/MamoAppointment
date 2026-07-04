@@ -1,0 +1,25 @@
+# .NET build output
+CRMS/bin/
+CRMS/obj/
+CRMS/publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local secrets / machine-specific config (see CLAUDE.md: Jwt__Key, AdminSeed__Password)
+CRMS/appsettings.Development.json
+CRMS/appsettings.*.local.json
+
+# Claude Code local (machine-specific) settings
+.claude/settings.local.json
+CRMS/.claude/settings.local.json
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
